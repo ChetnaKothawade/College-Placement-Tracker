@@ -1,0 +1,380 @@
+/* ---------------- ROOT & GLOBAL ---------------- */
+:root {
+  --primary: #0ea5e9;     /* Sky blue */
+--secondary: #f43f5e;   /* Pink */
+  --success: #16a34a;
+  --bg: #0f172a;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.15);
+  --text-light: #e5e7eb;
+  --text-muted: #9ca3af;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: var(--text-light);
+  min-height: 100vh;
+  padding: 25px;
+}
+
+/* ---------------- HEADINGS ---------------- */
+h1, h2, h3 {
+  font-weight: 600;
+}
+
+h3 {
+  margin: 30px 0 15px;
+  font-size: 20px;
+  color: #f8fafc;
+}
+
+/* ---------------- NAVIGATION ---------------- */
+/* ================= STICKY NAVBAR ================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 30px;
+  margin-bottom: 35px;
+
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* ================= LOGO ================= */
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 0.5px;
+}
+
+.logo span {
+  color: #60a5fa;
+}
+
+/* ================= NAV LINKS ================= */
+.nav-links {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 30px;
+
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-light);
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+
+  transition: all 0.35s ease;
+  overflow: hidden;
+}
+
+/* glow animation */
+.nav-links a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.25),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.nav-links a:hover::before {
+  opacity: 1;
+}
+
+.nav-links a:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.45);
+}
+
+/* ================= ACTIVE SECTION ================= */
+.nav-links a:active {
+  transform: scale(0.96);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ---------------- FORMS ---------------- */
+input {
+  width: 260px;
+  padding: 12px 14px;
+  margin: 8px 6px 8px 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------------- BUTTONS ---------------- */
+button {
+  padding: 12px 20px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, var(--success), #22c55e);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+}
+
+/* ---------------- GRID SECTIONS ---------------- */
+#student, #college, #company, #job {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+}
+
+/* ---------------- CARDS ---------------- */
+.mainTag, .data {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+  border-radius: 18px;
+  padding: 22px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mainTag::before, .data::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.08),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.mainTag:hover::before,
+.data:hover::before {
+  opacity: 1;
+}
+
+.mainTag:hover, .data:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------------- STUDENT CARD ---------------- */
+.mainTag img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+  margin-bottom: 10px;
+}
+
+.mainTag h1 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.mainTag p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.mainTag h2 {
+  margin-top: 14px;
+  font-size: 15px;
+  color: #60a5fa;
+}
+
+/* ---------------- SECTION COLOR ACCENTS ---------------- */
+#student .mainTag {
+  border-left: 4px solid #3b82f6;
+}
+
+#college .data {
+  border-left: 4px solid #a855f7;
+}
+
+#company .data {
+  border-left: 4px solid #ec4899;
+}
+
+#job .data {
+  border-left: 4px solid #f59e0b;
+}
+
+/* ---------------- SINGLE STUDENT ---------------- */
+#singleStudent {
+  margin-top: 30px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 600px) {
+  input {
+    width: 100%;
+  }
+
+  nav a {
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Active nav link */
+.nav-links a.active {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.5);
+}
+
+section {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  border-radius: 22px;
+  padding: 30px;
+  margin-bottom: 50px;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.35);
+}
+
+.form-group {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px dashed var(--border);
+}
+
+section:hover {
+  transform: translateY(-4px);
+  transition: transform 0.35s ease;
+}
+
+.empty {
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 20px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+.navbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.navbar:hover::after {
+  opacity: 1;
+}
+
+/* ================= GO TO TOP ARROW ================= */
+#goTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+
+  border: none;
+  cursor: pointer;
+
+  display: none; /* hidden by default */
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.45);
+  transition: transform 0.3s, opacity 0.3s;
+  z-index: 2000;
+}
+
+#goTop:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Placement Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="logo">
+    🎓 <span>Placement</span>Tracker
+  </div>
+
+  <nav class="nav-links">
+    <a href="#colleges">Colleges</a>
+    <a href="#students">Students</a>
+    <a href="#companies">Companies</a>
+    <a href="#jobs">Job Roles</a>
+  </nav>
+</header>
+
+
+<section class="hero">
+  <h1>College Placement Management System</h1>
+  <p>Manage students, colleges, companies & job roles in one place</p>
+</section>
+
+
+<!-- ================= COLLEGES ================= -->
+<section id="colleges">
+  <h3>🏫 Colleges</h3>
+  <div id="college"></div>
+<div class="form-group">
+  <h3>Add New College</h3>
+  <input type="text" id="collegeName" placeholder="College Name">
+  <input type="text" id="collegeId" placeholder="College ID">
+  <input type="text" id="collegeType" placeholder="College Type">
+  <input type="text" id="collegeCity" placeholder="City">
+  <input type="text" id="collegeState" placeholder="State">
+  <input type="text" id="collegeCountry" placeholder="Country">
+  <input type="text" id="collegePincode" placeholder="Pincode">
+  <input type="text" id="collegeDepartments" placeholder="Departments">
+  <input type="number" id="collegeTotal" placeholder="Total Students">
+  <button onclick="addCollege()"> ➕ Add College</button>
+</div>
+</section>
+
+<!-- ================= STUDENTS ================= -->
+<section id="students">
+  <h3>👨‍🎓 Students</h3>
+  <div class="form-group">
+  <h3>Get Student by ID</h3>
+  <input type="text" id="studentIdInput" placeholder="Get Student by ID">
+  <button onclick="getStudentById()"> 🫴 Get Student</button>
+
+  <div id="singleStudent"></div>
+  </div>
+  <div id="student"></div>
+<div class="form-group">
+  <h3>Add New Student</h3>
+  <input type="text" id="fullName" placeholder="Full Name">
+  <input type="text" id="studentId" placeholder="Student ID">
+  <input type="date" id="dob" placeholder="Date of Birth">
+  <input type="text" id="gender" placeholder="Gender">
+  <input type="text" id="department" placeholder="Department">
+  <input type="text" id="degree" placeholder="Degree">
+  <input type="number" id="graduationYear" placeholder="Graduation Year">
+  <input type="text" id="programming" placeholder="Programming (comma separated)">
+  <input type="text" id="databases" placeholder="Databases (comma separated)">
+  <input type="text" id="tools" placeholder="Tools (comma separated)">
+  <input type="text" id="profileImage" placeholder="Profile Image URL">
+<button onclick="addStudent()">➕ Add Student</button>
+</div>
+  
+
+  <div class="form-group">
+
+  <h3>Update Student by ID</h3>
+  <input type="text" id="updateStudentId" placeholder="Update Student ID">
+  <input type="text" id="updateFullName" placeholder="Full Name">
+<input type="text" id="updateGender" placeholder="Gender">
+<input type="date" id="updateDob" placeholder="Date of Birth">
+<input type="text" id="updateDepartment" placeholder="Department">
+<input type="text" id="updateDegree" placeholder="Degree">
+<input type="number" id="updateGraduationYear" placeholder="Graduation Year">
+<input type="text" id="updateProgramming" placeholder="Programming (comma separated)">
+<input type="text" id="updateDatabases" placeholder="Databases (comma separated)">
+<input type="text" id="updateTools" placeholder="Tools (comma separated)">
+<input type="text" id="updateProfileImage" placeholder="Profile Image URL">
+<button onclick="updateStudentById()">♻️ Update Student</button>
+</div>
+  <br>
+
+  <div class="form-group">
+  <h3>Delete Student by ID</h3>
+  <input type="text" id="deleteStudentId" placeholder="Delete Student ID">
+<button onclick="deleteStudentById()">🗑 Delete Student</button>
+  </div>
+</section>
+
+
+<!-- ================= COMPANIES ================= -->
+<section id="companies">
+  <h3>🏢 Companies</h3>
+  <div id="company"></div>
+<div class="form-group">
+  <h3>Add New Company</h3>
+  <input type="text" id="companyName" placeholder="Company Name">
+  <input type="text" id="companyId" placeholder="Company ID">
+  <input type="text" id="industry" placeholder="Industry">
+<button onclick="addCompany()">🏢 Add Company</button>
+  </div>
+</section>
+
+
+<!-- ================= JOB ROLES ================= -->
+<section id="jobs">
+  <h3>💼 Job Roles</h3>
+  <div id="job"></div>
+<div class="form-group">
+
+  <h3>Add New Job Role</h3>
+  <input type="text" id="jobTitle" placeholder="Job Title">
+  <input type="text" id="jobRoleId" placeholder="Role ID">
+<button onclick="addJobRole()">💼 Add Job Role</button>
+  </div>
+</section>
+<!-- GO TO TOP BUTTON -->
+<button id="goTop">⬆</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>
